@@ -21,10 +21,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.room.Room;
 
 import java.util.Arrays;
 
 public class AddMagazinActivity extends AppCompatActivity {
+
+    private MagazinDatabase database;
 
     protected int getLayoutId() {
         return R.layout.activity_add_magazin;
@@ -36,6 +39,12 @@ public class AddMagazinActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(getLayoutId());
+
+        database = Room.databaseBuilder(
+                this,
+                MagazinDatabase.class,
+                "MagazinDatabase"
+        ).allowMainThreadQueries().build();
 
         int padding = findViewById(R.id.main).getPaddingLeft();
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), new OnApplyWindowInsetsListener() {
@@ -105,6 +114,16 @@ public class AddMagazinActivity extends AppCompatActivity {
                 boolean deschisWeekend = cbWeekend.isChecked();
 
                 Magazin magazin = new Magazin(nume, adresa, tip, categorie, rating, livrare, deschisWeekend);
+
+                // activitatea e folosita si la modificare: atunci pastram id-ul si actualizam randul
+                Magazin vechi = it.getParcelableExtra("MAGAZIN_EXTRA");
+                if (vechi == null) {
+                    long id = database.magazinDAO().insertMagazin(magazin);
+                    magazin.setId((int) id);
+                } else {
+                    magazin.setId(vechi.getId());
+                    database.magazinDAO().update(magazin);
+                }
 
                 Intent intent = new Intent();
                 intent.putExtra("MAGAZIN_EXTRA", magazin);

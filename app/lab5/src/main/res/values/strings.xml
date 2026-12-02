@@ -8,6 +8,8 @@
     <string name="magazine_in_lista">Magazin adăugat! Magazine în listă: %1$d</string>
     <string name="btn_vezi_lista">Vezi lista magazinelor</string>
 
+    <string name="btn_cauta">Caută</string>
+    <string name="magazin_negasit">Nu există magazinul „%1$s” în baza de date</string>
     <string name="magazin_sters">Magazinul „%1$s” a fost șters</string>
     <string name="magazin_info">Magazin: %1$s\nAdresă: %2$s\nTip: %3$s\nCategorie: %4$s\nRating: %5$.1f\nLivrare: %6$s\nWeekend: %7$s</string>
     <string name="da">Da</string>
